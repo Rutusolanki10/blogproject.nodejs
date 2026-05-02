@@ -1,0 +1,11 @@
+<%- include('../partials/header') %>
+
+<section class="panel">
+  <p class="eyebrow">Product Manager</p>
+  <h1>Add Shoe</h1>
+  <form action="/shoes" method="POST" enctype="multipart/form-data">
+    <%- include('form', { shoe, categories, audiences, submitLabel: 'Add Shoe' }) %>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

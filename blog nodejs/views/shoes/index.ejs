@@ -1,0 +1,118 @@
+<%- include('../partials/header') %>
+
+<section class="promo-strip">
+  <strong>Members get early access to fresh drops</strong>
+  <span>Clean product cards with image, price, description, and collection filters.</span>
+</section>
+
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow"><%= currentAudience ? `${currentAudience} Collection` : 'Just Dropped' %></p>
+    <h1><%= currentAudience ? `${currentAudience} Shoes Built For The Day` : 'Run The Street In Fresh Sneakers' %></h1>
+    <p><%= currentAudience ? `Browse ${currentAudience.toLowerCase()} shoe cards with images, prices, sizes, and descriptions.` : 'A premium Nike-inspired storefront layout for managing shoe cards, prices, colors, sizes, and product photos.' %></p>
+    <div class="hero-actions">
+      <a class="button dark" href="#collection">Shop Collection</a>
+      <a class="button light" href="/shoes/new">Add New Drop</a>
+    </div>
+  </div>
+  <div class="hero-showcase">
+    <div class="showcase-badge">Air Edit</div>
+    <div class="shoe-silhouette">
+      <span class="shoe-sole"></span>
+      <strong>AIR</strong>
+    </div>
+    <div class="showcase-meta">
+      <span><%= currentAudience || 'Latest' %> Drops</span>
+      <strong><%= shoes.length %> Products</strong>
+    </div>
+  </div>
+</section>
+
+<section class="category-row">
+  <a href="/shoes/men">
+    <strong>Running</strong>
+    <span>Men's daily miles and training shoes.</span>
+  </a>
+  <a href="/shoes/women">
+    <strong>Lifestyle</strong>
+    <span>Women's clean silhouettes for everyday wear.</span>
+  </a>
+  <a href="/shoes/kids">
+    <strong>Kids</strong>
+    <span>Durable sneakers for school and play.</span>
+  </a>
+</section>
+
+<section class="benefit-row">
+  <div>
+    <span>01</span>
+    <strong>Curated Cards</strong>
+    <p>Every shoe card keeps image, price, color, size, and description easy to scan.</p>
+  </div>
+  <div>
+    <span>02</span>
+    <strong>Collection Filters</strong>
+    <p>Men, Women, and Kids routes show the right products in a clean shop view.</p>
+  </div>
+  <div>
+    <span>03</span>
+    <strong>Product Control</strong>
+    <p>Add, edit, delete, and upload photos directly from the storefront.</p>
+  </div>
+</section>
+
+<section class="section-heading" id="collection">
+  <div>
+    <p class="eyebrow">Shop The Feed</p>
+    <h2><%= currentAudience ? `${currentAudience} Footwear` : 'Featured Footwear' %></h2>
+  </div>
+  <span><%= shoes.length %> products</span>
+</section>
+
+<% if (shoes.length === 0) { %>
+  <div class="empty">
+    <h2>No shoes added yet</h2>
+    <p><%= currentAudience ? `Add a shoe to the ${currentAudience} collection.` : 'Add the first product card to build your collection.' %></p>
+    <a class="button" href="/shoes/new">Add Shoe</a>
+  </div>
+<% } else { %>
+  <section class="shoe-grid">
+    <% shoes.forEach((shoe) => { %>
+      <article class="shoe-card">
+        <a class="shoe-image" href="<%= shoe.isDemo ? '/shoes/new' : `/shoes/${shoe._id}` %>">
+          <% if (shoe.image) { %>
+            <img src="<%= shoe.image.startsWith('/') ? shoe.image : `/uploads/${shoe.image}` %>" alt="<%= shoe.name %>">
+          <% } else { %>
+            <span class="shoe-placeholder" aria-hidden="true"></span>
+          <% } %>
+        </a>
+        <div class="shoe-card-body">
+          <div class="card-topline">
+            <span class="pill"><%= shoe.audience || 'Men' %> <%= shoe.category %></span>
+            <strong>Rs. <%= Number(shoe.price).toLocaleString('en-IN') %></strong>
+          </div>
+          <h2><a href="<%= shoe.isDemo ? '/shoes/new' : `/shoes/${shoe._id}` %>"><%= shoe.name %></a></h2>
+          <p class="brand-line"><%= shoe.brand %> | <%= shoe.color %> | Size <%= shoe.sizeRange %></p>
+          <p><%= shoe.description.substring(0, 112) %><%= shoe.description.length > 112 ? '...' : '' %></p>
+          <div class="actions">
+            <% if (shoe.isDemo) { %>
+              <a class="button secondary" href="/shoes/new">Add Product</a>
+            <% } else { %>
+              <form action="/cart/add" method="POST">
+                <input type="hidden" name="shoeId" value="<%= shoe._id %>">
+                <button class="button secondary" type="submit">Add to Cart</button>
+              </form>
+              <a class="button secondary" href="/shoes/<%= shoe._id %>">View Product</a>
+              <a class="button ghost" href="/shoes/<%= shoe._id %>/edit">Edit</a>
+              <form action="/shoes/<%= shoe._id %>?_method=DELETE" method="POST">
+                <button class="link-danger" type="submit">Delete</button>
+              </form>
+            <% } %>
+          </div>
+        </div>
+      </article>
+    <% }) %>
+  </section>
+<% } %>
+
+<%- include('../partials/footer') %>

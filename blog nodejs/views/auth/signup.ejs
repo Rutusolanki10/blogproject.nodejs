@@ -1,0 +1,28 @@
+<%- include('../partials/header') %>
+
+<section class="auth-shell">
+  <div class="auth-copy">
+    <p class="eyebrow">Join The Store</p>
+    <h1>Sign Up</h1>
+    <p>Create an account to shop products, add shoes to cart, and keep your session active.</p>
+  </div>
+
+  <form class="auth-card" action="/signup" method="POST">
+    <label>
+      Name
+      <input type="text" name="name" maxlength="80" required>
+    </label>
+    <label>
+      Email
+      <input type="email" name="email" required>
+    </label>
+    <label>
+      Password
+      <input type="password" name="password" minlength="6" required>
+    </label>
+    <button class="button" type="submit">Create Account</button>
+    <p>Already have an account? <a href="/login">Login</a></p>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

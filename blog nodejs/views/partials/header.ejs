@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Sole Store</title>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="topbar">
+      <span>Free delivery on orders above Rs. 4,999</span>
+      <div>
+        <a href="/shoes">All Products</a>
+        <a href="/shoes/new">Sell</a>
+      </div>
+    </div>
+    <nav class="nav">
+      <a class="brand" href="/">
+        <span class="brand-mark">S</span>
+        SwooshStyle
+      </a>
+      <div class="nav-links">
+        <a href="/">New & Featured</a>
+        <a href="/shoes/men">Men</a>
+        <a href="/shoes/women">Women</a>
+        <a href="/shoes/kids">Kids</a>
+        <a href="/shoes">Sale</a>
+      </div>
+      <div class="nav-actions">
+        <a class="cart-icon" href="/cart" aria-label="View cart">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6.2 6h15l-1.6 8.2a2 2 0 0 1-2 1.6H8.3a2 2 0 0 1-2-1.7L5 3.8H2.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+            <circle cx="9" cy="20" r="1.4" fill="currentColor"/>
+            <circle cx="17" cy="20" r="1.4" fill="currentColor"/>
+          </svg>
+          <% if (cartCount > 0) { %>
+            <span><%= cartCount %></span>
+          <% } %>
+        </a>
+        <% if (currentUser) { %>
+          <span class="user-pill"><%= currentUser.name %></span>
+          <form action="/logout" method="POST">
+            <button class="link-button" type="submit">Logout</button>
+          </form>
+        <% } else { %>
+          <a class="icon-link" href="/login">Login</a>
+          <a class="icon-link" href="/signup">Sign Up</a>
+        <% } %>
+        <a class="button nav-cta" href="/shoes/new">Add Shoe</a>
+      </div>
+    </nav>
+  </header>
+  <main class="container">
+    <% if (success && success.length) { %>
+      <div class="flash success"><%= success[0] %></div>
+    <% } %>
+    <% if (error && error.length) { %>
+      <div class="flash error"><%= error[0] %></div>
+    <% } %>

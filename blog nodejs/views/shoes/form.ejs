@@ -1,0 +1,67 @@
+<div class="form-grid">
+  <label>
+    Shoe Name
+    <input type="text" name="name" value="<%= shoe.name || '' %>" maxlength="120" required>
+  </label>
+
+  <label>
+    Brand
+    <input type="text" name="brand" value="<%= shoe.brand || '' %>" maxlength="80" required>
+  </label>
+
+  <label>
+    Category
+    <select name="category" required>
+      <option value="">Select category</option>
+      <% categories.forEach((category) => { %>
+        <option value="<%= category %>" <%= shoe.category === category ? 'selected' : '' %>><%= category %></option>
+      <% }) %>
+    </select>
+  </label>
+
+  <label>
+    Collection
+    <select name="audience" required>
+      <% audiences.forEach((audience) => { %>
+        <option value="<%= audience %>" <%= (shoe.audience || 'Men') === audience ? 'selected' : '' %>><%= audience %></option>
+      <% }) %>
+    </select>
+  </label>
+
+  <label>
+    Price
+    <input type="number" name="price" value="<%= shoe.price || '' %>" min="0" step="1" required>
+  </label>
+
+  <label>
+    Color
+    <input type="text" name="color" value="<%= shoe.color || '' %>" maxlength="50" required>
+  </label>
+
+  <label>
+    Size Range
+    <input type="text" name="sizeRange" value="<%= shoe.sizeRange || '' %>" maxlength="40" placeholder="6-11" required>
+  </label>
+
+  <label class="span-full">
+    Description
+    <textarea name="description" rows="7" required><%= shoe.description || '' %></textarea>
+  </label>
+
+  <label class="span-full">
+    Product Image
+    <input type="file" name="image" accept="image/*">
+  </label>
+
+  <% if (shoe.image) { %>
+    <div class="current-image span-full">
+      <p>Current image</p>
+      <img src="<%= shoe.image.startsWith('/') ? shoe.image : `/uploads/${shoe.image}` %>" alt="<%= shoe.name %>">
+    </div>
+  <% } %>
+
+  <div class="actions span-full">
+    <button class="button" type="submit"><%= submitLabel %></button>
+    <a class="button secondary" href="/shoes">Cancel</a>
+  </div>
+</div>

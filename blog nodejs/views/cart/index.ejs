@@ -1,0 +1,67 @@
+<%- include('../partials/header') %>
+
+<section class="section-heading">
+  <div>
+    <p class="eyebrow">Shopping Bag</p>
+    <h2>Your Cart</h2>
+  </div>
+  <span><%= cart.length %> items</span>
+</section>
+
+<% if (cart.length === 0) { %>
+  <section class="empty">
+    <h1>Your cart is empty</h1>
+    <p>Add a pair from the collection to see it here.</p>
+    <a class="button" href="/shoes">Shop Shoes</a>
+  </section>
+<% } else { %>
+  <section class="cart-layout">
+    <div class="cart-list">
+      <% cart.forEach((item) => { %>
+        <article class="cart-item">
+          <a class="cart-image" href="/shoes/<%= item.id %>">
+            <% if (item.image) { %>
+              <img src="<%= item.image.startsWith('/') ? item.image : `/uploads/${item.image}` %>" alt="<%= item.name %>">
+            <% } else { %>
+              <span class="shoe-placeholder" aria-hidden="true"></span>
+            <% } %>
+          </a>
+          <div>
+            <p class="eyebrow"><%= item.audience %> <%= item.category %></p>
+            <h3><%= item.name %></h3>
+            <p class="brand-line"><%= item.brand %></p>
+            <strong>Rs. <%= Number(item.price).toLocaleString('en-IN') %></strong>
+            <div class="cart-actions">
+              <form action="/cart/<%= item.id %>/update" method="POST">
+                <input type="number" name="quantity" value="<%= item.quantity %>" min="1">
+                <button class="button ghost" type="submit">Update</button>
+              </form>
+              <form action="/cart/<%= item.id %>/remove" method="POST">
+                <button class="link-danger" type="submit">Remove</button>
+              </form>
+            </div>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+
+    <aside class="cart-summary">
+      <h3>Summary</h3>
+      <div>
+        <span>Subtotal</span>
+        <strong>Rs. <%= Number(total).toLocaleString('en-IN') %></strong>
+      </div>
+      <div>
+        <span>Delivery</span>
+        <strong><%= total >= 4999 ? 'Free' : 'Rs. 199' %></strong>
+      </div>
+      <div class="summary-total">
+        <span>Total</span>
+        <strong>Rs. <%= Number(total + (total >= 4999 ? 0 : 199)).toLocaleString('en-IN') %></strong>
+      </div>
+      <button class="button" type="button">Checkout</button>
+    </aside>
+  </section>
+<% } %>
+
+<%- include('../partials/footer') %>
